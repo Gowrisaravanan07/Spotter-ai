@@ -212,6 +212,7 @@ export function RouteMap({
   const originMarkerRef = useRef<mapboxgl.Marker | null>(null)
   const destMarkerRef = useRef<mapboxgl.Marker | null>(null)
   const lastFittedKeyRef = useRef<string>('')
+  const styleReadyRef = useRef(false)
   const [mapStyle, setMapStyle] = useState<MapStyleId>('navigation-night')
   const [styleLoadedCount, setStyleLoadedCount] = useState(0)
 
@@ -405,6 +406,7 @@ export function RouteMap({
     map.addControl(new mapboxgl.ScaleControl({ unit: 'imperial' }), 'bottom-left')
 
     map.on('style.load', () => {
+      styleReadyRef.current = true
       syncHeatmapLayer(map)
       syncRouteLayers(map)
       setStyleLoadedCount((c) => c + 1)
@@ -513,6 +515,7 @@ export function RouteMap({
     setMapStyle(styleId)
     const target = MAP_STYLES.find((s) => s.id === styleId)
     if (target && mapRef.current) {
+      styleReadyRef.current = false
       mapRef.current.setStyle(target.url)
     }
   }
@@ -520,14 +523,14 @@ export function RouteMap({
   // Sync routes only when route data/selection changes
   useEffect(() => {
     const map = mapRef.current
-    if (!map || !map.isStyleLoaded()) return
+    if (!map || !styleReadyRef.current) return
     syncRouteLayers(map)
   }, [routes, selectedRouteId, styleLoadedCount, syncRouteLayers])
 
   // Sync WebGL heatmap at 60 FPS when slider or metric changes
   useEffect(() => {
     const map = mapRef.current
-    if (!map || !map.isStyleLoaded()) return
+    if (!map || !styleReadyRef.current) return
     syncHeatmapLayer(map)
   }, [heatmap, forecastHour, heatmapMetric, showHeatmap, styleLoadedCount, syncHeatmapLayer])
 
