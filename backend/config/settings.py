@@ -153,6 +153,10 @@ USE_TZ = True
 
 STATIC_URL = 'static/'
 STATIC_ROOT = BASE_DIR / 'staticfiles'
+STATICFILES_DIRS = [
+    d for d in [BASE_DIR / 'frontend_dist'] if d.exists()
+]
+WHITENOISE_ROOT = BASE_DIR / 'frontend_dist' if (BASE_DIR / 'frontend_dist').exists() else None
 
 
 # Email
