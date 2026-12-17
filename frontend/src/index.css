@@ -1,0 +1,63 @@
+@import "tailwindcss";
+@import "mapbox-gl/dist/mapbox-gl.css";
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+}
+
+/* Custom scrollbar for dark dispatch UI */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #090d16;
+}
+::-webkit-scrollbar-thumb {
+  background: #1e293b;
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #334155;
+}
+
+/* Mapbox GL dark popup & control overrides */
+.mapboxgl-popup-content {
+  background: rgba(11, 17, 30, 0.96) !important;
+  color: #f1f5f9 !important;
+  border: 1px solid rgba(148, 163, 184, 0.2) !important;
+  border-radius: 12px !important;
+  padding: 12px 14px !important;
+  box-shadow: 0 20px 30px -10px rgba(0, 0, 0, 0.7) !important;
+  backdrop-filter: blur(12px);
+}
+.mapboxgl-popup-tip {
+  border-top-color: rgba(11, 17, 30, 0.96) !important;
+  border-bottom-color: rgba(11, 17, 30, 0.96) !important;
+}
+.mapboxgl-popup-close-button {
+  color: #94a3b8 !important;
+  font-size: 16px !important;
+  padding: 4px 8px !important;
+}
+.mapboxgl-ctrl-group {
+  background: rgba(11, 17, 30, 0.9) !important;
+  border: 1px solid rgba(148, 163, 184, 0.18) !important;
+  border-radius: 10px !important;
+  overflow: hidden;
+  backdrop-filter: blur(8px);
+}
+.mapboxgl-ctrl-group button {
+  background: transparent !important;
+  color: #e2e8f0 !important;
+}
+.mapboxgl-ctrl-group button + button {
+  border-top: 1px solid rgba(148, 163, 184, 0.14) !important;
+}
+.mapboxgl-ctrl-icon {
+  filter: invert(1) brightness(0.9);
+}
