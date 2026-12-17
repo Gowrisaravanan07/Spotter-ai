@@ -1,5 +1,8 @@
 # Spotter · Weather-Aware Truck Routing
 
+**Live Application**: https://spotter-ai-xi-ashen.vercel.app  
+**GitHub Repository**: https://github.com/Gowrisaravanan07/Spotter-ai
+
 A full-stack **React + Django** web application that helps truck drivers and dispatchers choose the safest route based on **weather forecasts, load weight, and travel time**.
 
 ## Features
