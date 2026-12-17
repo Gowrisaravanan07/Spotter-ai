@@ -33,6 +33,30 @@ const MAP_STYLES: { id: MapStyleId; label: string; url: string }[] = [
   },
 ]
 
+const OSM_FALLBACK_STYLE: mapboxgl.StyleSpecification = {
+  version: 8,
+  sources: {
+    osm: {
+      type: 'raster',
+      tiles: ['https://tile.openstreetmap.org/{z}/{x}/{y}.png'],
+      tileSize: 256,
+      attribution: '&copy; OpenStreetMap contributors',
+    },
+  },
+  layers: [
+    {
+      id: 'osm-tiles',
+      type: 'raster',
+      source: 'osm',
+      paint: {
+        'raster-brightness-max': 0.55,
+        'raster-saturation': -0.45,
+        'raster-contrast': 0.2,
+      },
+    },
+  ],
+}
+
 interface RouteMapProps {
   origin: LocationSuggestion | null
   destination: LocationSuggestion | null
@@ -390,9 +414,13 @@ export function RouteMap({
     if (!containerRef.current || mapRef.current) return
 
     mapboxgl.accessToken = MAPBOX_TOKEN
+    const initialStyle: string | mapboxgl.StyleSpecification = MAPBOX_TOKEN
+      ? MAP_STYLES[0].url
+      : OSM_FALLBACK_STYLE
+
     const map = new mapboxgl.Map({
       container: containerRef.current,
-      style: MAP_STYLES[0].url,
+      style: initialStyle,
       center: [-90.5, 43.2],
       zoom: 4,
       projection: 'mercator',
@@ -401,6 +429,16 @@ export function RouteMap({
       touchZoomRotate: true,
       doubleClickZoom: true,
       dragPan: true,
+    })
+
+    let fellBackToOsm = !MAPBOX_TOKEN
+    map.on('error', (err) => {
+      const status = (err?.error as { status?: number } | undefined)?.status
+      if (!fellBackToOsm && (status === 401 || status === 403 || !styleReadyRef.current)) {
+        fellBackToOsm = true
+        styleReadyRef.current = false
+        map.setStyle(OSM_FALLBACK_STYLE)
+      }
     })
 
     map.addControl(new mapboxgl.ScaleControl({ unit: 'imperial' }), 'bottom-left')
